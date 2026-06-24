@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The Sil Archive</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="config.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="utility-bar">
+        <div class="utility-inner">
+          <div class="social-dots" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <span class="weather-note">Archive</span>
+          <span class="search-note">Search...</span>
+        </div>
+      </div>
+      <div class="brand-bar">
+        <div class="brand-inner">
+          <a class="brand" href="./" aria-label="The Sil Archive home">
+            <span class="brand-name">The Silhouette</span>
+            <span class="brand-date">Archive</span>
+          </a>
+          <div class="account-actions">
+            <span id="accountLabel" class="account-label">Not signed in</span>
+            <button id="signInButton" class="button button-primary" type="button">Sign in</button>
+            <button id="signOutButton" class="button button-ghost" type="button" hidden>Sign out</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <section class="intro-panel" aria-labelledby="pageTitle">
+        <div class="intro-copy">
+          <p class="section-label">Archive</p>
+          <h1 id="pageTitle">Past Volumes</h1>
+          <p class="lede">
+            Browse digitized issues from The Silhouette archive and read selected PDFs in place.
+          </p>
+        </div>
+        <div class="config-summary" aria-label="Current SharePoint configuration">
+          <dl>
+            <div>
+              <dt>Site</dt>
+              <dd id="siteSummary">Not configured</dd>
+            </div>
+            <div>
+              <dt>Library</dt>
+              <dd id="librarySummary">Documents</dd>
+            </div>
+            <div>
+              <dt>Folder</dt>
+              <dd id="folderSummary">Root</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="toolbar" aria-label="Archive controls">
+        <label class="search-field">
+          <span>Search this folder</span>
+          <input id="searchInput" type="search" placeholder="Search folders or PDFs" autocomplete="off">
+        </label>
+        <button id="backButton" class="button button-ghost" type="button" disabled>Back</button>
+        <button id="refreshButton" class="button button-primary" type="button" disabled>Load folder</button>
+      </section>
+
+      <section id="statusPanel" class="status-panel" role="status" aria-live="polite">
+        Add your tenant and SharePoint details in <code>config.js</code>, then sign in.
+      </section>
+
+      <section class="archive-shell">
+        <aside class="archive-list" aria-labelledby="archiveListTitle">
+          <div class="section-heading">
+            <p class="section-label">Available Issues</p>
+            <h2 id="archiveListTitle">Folders & PDFs</h2>
+          </div>
+          <ul id="pdfList" class="pdf-list"></ul>
+          <p id="emptyState" class="empty-state">No folder loaded yet.</p>
+        </aside>
+
+        <section class="reader" aria-labelledby="readerTitle">
+          <div class="reader-header">
+            <div>
+              <p class="section-label">Reader</p>
+              <h2 id="readerTitle">Select a PDF</h2>
+            </div>
+            <div class="reader-actions">
+              <button id="expandReaderButton" class="button button-ghost" type="button">Expand reader</button>
+              <a id="openInSharePointLink" class="button button-ghost" href="#" target="_blank" rel="noreferrer" hidden>
+                Open in SharePoint
+              </a>
+            </div>
+          </div>
+          <div class="viewer-frame">
+            <iframe id="pdfViewer" title="PDF preview"></iframe>
+            <div id="viewerEmpty" class="viewer-empty">
+              <span>PDF preview will appear here after you choose an item.</span>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-mark">SIL</div>
+      <p>The Silhouette Archive</p>
+    </footer>
+  </body>
+</html>
